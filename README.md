@@ -1,119 +1,157 @@
-# LexiFlow — Vocabulary Mastery Studio
+<div align="center">
 
-A fast, offline-capable React + Vite vocabulary studio powered by in-browser SQLite (`sql.js` / WASM), IndexedDB persistence, optional **Google Drive Sync** (with 5-snapshot cloud rollback), and a mobile-installable **PWA**.
+# ✨ LexiFlow — Vocabulary Mastery Studio
 
-## Features
+**A simple, offline-friendly vocabulary app for learning English words on desktop or mobile.**  
+Organize words into sets, practice with 4 game modes, review frequent mistakes, generate word packs with AI prompts, and sync privately via Google Drive.
 
-- **Practice Portal (4 Interactive Modes)**
-  - Clean **Mode Grid** layout — click any mode card to configure session settings before starting:
-    1. **Fill in the Blank** — type the missing English word into a real context sentence.
-    2. **Complete the Words** — tap letter tiles in order to spell out the word.
-    3. **Quiz Challenge** — fast-paced multiple-choice test from Turkish meaning to English word.
-    4. **Sentence Quiz** — context sentence with the target word hidden (no Turkish meaning shown) and multiple-choice options.
-  - **Flexible session settings:**
-    - **Question Amount:** presets (`5`, `10`, `15`, `20`, `All`) or a **Custom Amount** between `1` and the available word pool.
-    - **Quiz Customization** (for Quiz Challenge & Sentence Quiz): choose **4 or 5 options** (`A–D` or `A–E`) and choose whether distractor options are shuffled from **Selected Sets Only** or **All Sets**.
-    - **Filters & Timers:** combine one or more **Sets** (including the smart **Focus List**), narrow by **CEFR level** (`A1–C2`) and **Mastery level**, and set an optional per-question countdown timer.
-- **Sets & Vocabulary Library**
-  - Opens on a visual **Sets Grid** with **All Words**, **Focus List**, and your custom sets (create, search, rename, delete, bulk copy/move/delete).
-  - Each word can belong to multiple sets (stored in SQLite `sets` + `word_sets` tables and preserved in `.sqlite` backups and CSV `Sets` columns).
-  - Full **Word Detail** view with pronunciation, example sentences, stats, edit/delete, and prev/next navigation that preserves your current set or Focus List on back.
-- **Analytics & Focus List**
-  - CEFR level distribution, mastery/retention breakdown, global accuracy, and a dedicated **Focus List** page (accessible from both **Analytics** and **Library**) highlighting words where mistakes are **30% or more** of total attempts, complete with mistake counts, filters, and one-click **Practice Focus List**.
-- **Google Drive Sync & 5-Backup Cloud History**
-  - One-click **Sign in with Google** using the private, non-sensitive `drive.appdata` scope — each user stores their workspace privately in their own Google Drive (no backend or server hosting required).
-  - Keeps up to **5 rolling cloud backup snapshots** with timestamps and word counts so you can roll back to any previous save at any time.
-  - Supports manual **Push to Drive** / **Load Latest**, optional **Auto-Load from Drive** and **Auto-Push Changes** toggles, persistent sign-in across page reloads, and a conflict dialog when both local and cloud have newer changes.
-- **AI CSV Prompt Generator, CSV & PDF Export, and Local Backups**
-  - **AI CSV Prompt Generator:** choose a CEFR level and max translations per word (`1–4`), paste comma-separated words, and copy/download a ready-to-paste prompt for ChatGPT, Gemini, or Claude to generate import-ready CSV files.
-  - **CSV Import/Export:** RFC 4180, UTF-8 BOM (Excel-friendly for Turkish characters), additive import that preserves existing mastery/stats and supports set assignment.
-  - **PDF Study Sheet:** printable A4 study sheets with set/level filtering, example density, and sorting.
-  - **Local Database Backup/Restore:** export and restore the full `.sqlite` database file anytime.
-- **Multi-Language UI & Audio**
-  - Interface available in **English, Türkçe, Español, Deutsch, and Français**.
-  - Built-in Web Speech API pronunciation (TTS) and Web Audio sound effects (SFX), independently toggleable.
-- **Mobile-Ready PWA**
-  - Responsive mobile UI with Web App Manifest, app icons, and offline Service Worker caching so users can install LexiFlow to their Android or iOS home screen.
+<p>
+  <a href="https://yunusemre04.github.io/Lexi_Flow_Learning_App/">
+    <img src="https://img.shields.io/badge/Live_App-Open_LexiFlow-4f46e5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live App" />
+  </a>
+  <img src="https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-5-646cff?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/SQLite-WASM-003b57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite WASM" />
+  <img src="https://img.shields.io/badge/PWA-Offline_Ready-10b981?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
+</p>
 
-## Getting Started
+[🚀 Live Demo](https://yunusemre04.github.io/Lexi_Flow_Learning_App/) · [⚡ Quick Start](#-quick-start) · [📱 Mobile App (PWA)](#-install-on-mobile-pwa) · [☁️ Google Drive Sync](#-google-drive-sync)
 
+</div>
+
+---
+
+## 🎯 Practice Modes
+
+LexiFlow opens on a visual **Practice Portal** where you pick a mode, customize your session settings, and start drilling immediately:
+
+| Mode | How it Works | Highlights |
+| :--- | :--- | :--- |
+| **✍️ Fill in the Blank** | Type the missing English word into a real example sentence. | Case-insensitive check, context sentences, audio & hints |
+| **🧩 Complete the Words** | Tap interactive letter tiles in order to spell out the word. | Great for spelling reinforcement and active recall |
+| **✅ Quiz Challenge** | Match the Turkish meaning to the right English word. | Choose **4 or 5 options** (`A–D` / `A–E`) and option source |
+| **💬 Sentence Quiz** | Read a context sentence with the target word hidden and pick the right option. | Turkish meaning is hidden so you deduce purely from context |
+
+### Session Controls
+- **Question Amount:** Choose `5`, `10`, `15`, `20`, `All`, or enter a **Custom Amount** between `1` and your available word pool.
+- **Quiz Options Source:** Shuffle multiple-choice distractors from **Selected Sets Only** or from **All Sets**.
+- **Smart Filtering:** Combine any **Sets** (including your **Focus List**), filter by **CEFR Level (`A1–C2`)**, filter by **Mastery Level**, and optionally enable a per-question **Countdown Timer**.
+
+---
+
+## ✨ Key Features
+
+- **📚 Sets & Vocabulary Library** — Organize words into custom collections, assign a word to multiple sets, search & filter, bulk copy/move/delete, and inspect full **Word Detail** cards with example sentences and audio pronunciation.
+- **🎯 Automatic Focus List (≥ 30% Mistakes)** — Any word whose mistake rate reaches **30% or higher** automatically joins your **Focus List**, viewable from both **Analytics** and **Library** with mistake counts, filters, and one-click practice.
+- **📊 Analytics Dashboard** — Track CEFR distribution, mastery/retention progress, overall accuracy, and words needing attention.
+- **🤖 AI CSV Prompt Generator** — Built into **Export & Backup**: pick a CEFR level and max translations per word (`1–4`), type comma-separated words, and copy a ready-to-use prompt for ChatGPT, Gemini, or Claude to create import-ready CSV files.
+- **📄 CSV, PDF & SQLite Tools** — Export/import UTF-8 BOM `.csv` files (additive import preserves your stats), print crisp **A4 PDF Study Sheets**, and download/restore full `.sqlite` database backups.
+- **☁️ Private Google Drive Sync (5-Backup Rollback)** — Sign in with your own Google account to keep up to **5 rolling cloud backup snapshots** with word counts and timestamps, manual **Push / Load**, optional **Auto-Load / Auto-Push** toggles, and safe conflict resolution.
+- **🌍 5 Languages & Audio** — Switch anytime between **English, Türkçe, Español, Deutsch, and Français**, with independently toggleable speech pronunciation (TTS) and sound effects (SFX).
+
+---
+
+## ⚡ Quick Start
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or newer)
+
+### 1. Install dependencies (first time only)
 ```bash
+git clone https://github.com/yunusemre04/Lexi_Flow_Learning_App.git
+cd Lexi_Flow_Learning_App
 npm install
-npm run dev       # local dev server
-npm run build     # production build to dist/
-npm run preview   # preview the production build
 ```
 
-On Windows, you can double-click `build.bat` to build `dist/`, and `run.bat` to launch the built app directly without rebuilding.
+### 2. Run on Windows (One-Click `.bat` Files)
+You don't need to remember terminal commands on Windows — use the included batch files:
 
-## Mobile App (PWA) & GitHub Pages Deployment
+| File | What it Does |
+| :--- | :--- |
+| **`build.bat`** | Double-click to build the production bundle into `dist/`. Run this once before starting (or after making code/env changes). |
+| **`run.bat`** | Double-click to launch the built app directly in your browser (`http://127.0.0.1:4173`) **without rebuilding**. |
 
-LexiFlow includes a Web App Manifest (`public/manifest.webmanifest`), PNG/SVG app icons (`public/icons/`), and an offline Service Worker (`public/sw.js`) so anyone can install it on **Android** (Chrome → *Add to Home Screen*) or **iPhone** (Safari → *Share → Add to Home Screen*) and practice offline.
+### 3. Run via Terminal (Windows / macOS / Linux)
+```bash
+npm run dev       # Start local development server
+npm run build     # Build production bundle to dist/
+npm run preview   # Preview the built dist/ app locally
+```
 
-1. Push this repository to GitHub (default branch `main`).
-2. In your GitHub repo, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) automatically builds and publishes `dist/` to `https://<your-username>.github.io/<repo-name>/`.
+---
 
-## Optional: One-Click Google Drive Sync Setup
+## 📱 Install on Mobile (PWA)
 
-End users never enter any ID — they only click **Drive Sync → Sign in with Google** and sync privately with their own Google Drive. As the site owner, you configure one public OAuth 2.0 Web Client ID once (no client secret is used in browser OAuth):
+LexiFlow works full-screen and **offline** on Android and iOS—no app store required:
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/) and create a free project.
-2. Enable **Google Drive API** under *APIs & Services → Library*.
-3. Open **Google Auth Platform → Branding / Audience** (or *OAuth consent screen*):
-   - Set App name (`LexiFlow`), support email, and developer contact email (leave App logo empty to avoid unnecessary brand verification).
-   - Add the non-sensitive scope `https://www.googleapis.com/auth/drive.appdata`.
-   - Under **Audience**, click **Publish App** (Production) so any user with a Google account can sign in.
-4. Under **Clients** (*Credentials*), create an **OAuth 2.0 Client ID** of type **Web application** and add your **Authorized JavaScript origins**:
-   - `https://<your-username>.github.io` (for GitHub Pages)
-   - `http://localhost`, `http://localhost:4173`, `http://localhost:5173` (for local testing)
-5. Provide the Client ID without committing it to Git:
-   - **GitHub Pages:** In your GitHub repo go to **Settings → Secrets and variables → Actions → Variables** and add `VITE_GOOGLE_CLIENT_ID` = `<your-client-id>`, then re-run the deploy workflow.
-   - **Local development:** Copy `.env.example` to `.env.local` and set `VITE_GOOGLE_CLIENT_ID=<your-client-id>`, then rebuild (`npm run build`).
+1. Open the live app on your phone: **https://yunusemre04.github.io/Lexi_Flow_Learning_App/**
+2. Install to your home screen:
+   - **Android (Chrome):** Tap the menu (`⋮`) → **Install app** (or **Add to Home screen**).
+   - **iPhone (Safari):** Tap **Share** (`↑`) → **Add to Home Screen**.
+3. Open **LexiFlow** from your home screen — your database is stored locally on your device, and you can sync progress with your PC anytime via Google Drive.
 
-If `VITE_GOOGLE_CLIENT_ID` is not configured, LexiFlow runs cleanly in local-only mode with a setup hint inside the Drive Sync menu.
+---
 
-## Project Structure
+## ☁️ Google Drive Sync
+
+On the live site, simply click **Drive Sync → Sign in with Google**. Each user's database is stored privately inside **their own** hidden Google Drive app folder (`drive.appdata`)—LexiFlow cannot see or access any other files in your Drive, and up to **5 previous snapshots** are kept automatically so you can roll back anytime.
+
+<details>
+<summary><strong>🛠️ Self-Hosting / Fork Setup (Google OAuth & GitHub Pages)</strong></summary>
+
+<br />
+
+If you fork this repository and host your own copy:
+
+1. **Enable GitHub Pages:** In your repo go to **Settings → Pages** and set **Source** to **GitHub Actions**. Pushing to `main` automatically builds and deploys via `.github/workflows/deploy.yml`.
+2. **Create a free Google OAuth 2.0 Web Client ID** (optional, for Drive Sync):
+   - Go to [Google Cloud Console](https://console.cloud.google.com/) → create a project → enable **Google Drive API**.
+   - Open **Google Auth Platform → Branding & Audience**: set App Name (`LexiFlow`), add the non-sensitive scope `https://www.googleapis.com/auth/drive.appdata`, leave App Logo empty, and click **Publish App**.
+   - Under **Clients**, create a **Web application** OAuth Client ID and add your **Authorized JavaScript origins**:
+     - `https://<your-username>.github.io`
+     - `http://localhost`, `http://localhost:4173`, `http://localhost:5173` *(for local testing)*
+3. **Add the Client ID without committing it to Git:**
+   - **GitHub Pages:** Go to **Settings → Secrets and variables → Actions → Variables** → add `VITE_GOOGLE_CLIENT_ID` → re-run the deploy workflow.
+   - **Local machine:** Copy `.env.example` to `.env.local`, set `VITE_GOOGLE_CLIENT_ID=<your-client-id>`, then run `build.bat` (or `npm run build`) and `run.bat`.
+
+</details>
+
+---
+
+<details>
+<summary><strong>🗂️ Project Structure & Tech Stack</strong></summary>
+
+<br />
+
+| Layer | Technology |
+| :--- | :--- |
+| Frontend | React 18, Vite 5, Tailwind CSS, Lucide Icons, Canvas Confetti |
+| Database & Persistence | SQLite in-browser (`sql.js` WASM) + IndexedDB |
+| Cloud Sync | Google Identity Services (OAuth 2.0) + Google Drive API v3 (`drive.appdata`) |
+| Offline & Mobile | Web App Manifest + Custom Service Worker (`public/sw.js`) |
 
 ```text
-public/
-  manifest.webmanifest    PWA Web App Manifest
-  sw.js                   Offline-capable Service Worker
-  icons/                  App icons (SVG + 192px & 512px PNG)
-.github/workflows/
-  deploy.yml              GitHub Pages build & deploy workflow
-src/
-  lib/
-    db.js                 SQLite (sql.js / WASM) schema, words & sets CRUD
-    storage.js            IndexedDB workspace persistence, sync metadata & OAuth token cache
-    googleDrive.js        Google Identity Services OAuth + Drive appDataFolder 5-backup client
-    filterWords.js        Word search, set matching & Focus List (>= 30% mistakes) helpers
-    csv.js                RFC 4180 CSV parser/exporter with Sets round-trip
-    pdf.js                PDF study-sheet filtering & sorting
-    audio.js              Web Speech TTS + Web Audio SFX engine
-    levels.js             CEFR level constants & helpers
-    seedData.js           Starter vocabulary dataset
-    i18n.js               Translations (en, tr, es, de, fr)
-  hooks/
-    useDatabase.js        Database CRUD, CSV import/export, .sqlite backup/restore
-    useGoogleDriveSync.js Persistent Drive session, 5-backup rollback, auto/manual sync & conflicts
-    usePracticeSession.js Practice state machine (4 modes, 4/5 options, custom count, timer)
-    useAudioSettings.js   Audio preferences hook
-    useToasts.js          Toast notifications hook
-  context/
-    AppContext.jsx        Global app state & navigation provider
-  components/
-    layout/               Header, mobile nav, Language, Audio, DriveSync & Export dropdowns
-    practice/             Portal mode grid, session settings, 4 mode views, feedback & summary
-    words/                SetsGrid, WordsTable, WordDetail
-    stats/                Analytics dashboard & shared FocusListPage
-    modals/               Word, Delete, Move/Copy, PDF, CSV Export/Import/Prompt, Drive Conflict & Help modals
-    common/               LoadingScreen, Toasts, LevelBadge, Dropdown, SetSelector
-    print/                Hidden print-only A4 study sheet
+├── build.bat                 # Windows one-click production build
+├── run.bat                   # Windows one-click launch (no rebuild)
+├── .env.example              # Optional VITE_GOOGLE_CLIENT_ID template
+├── .github/workflows/
+│   └── deploy.yml            # GitHub Pages auto-deploy workflow
+├── public/
+│   ├── manifest.webmanifest  # PWA manifest
+│   ├── sw.js                 # Offline Service Worker
+│   └── icons/                # App icons (SVG + 192px & 512px PNG)
+└── src/
+    ├── lib/                  # SQLite DB, IndexedDB storage, Google Drive API, CSV, PDF, Audio, i18n
+    ├── hooks/                # useDatabase, useGoogleDriveSync, usePracticeSession, useAudioSettings, useToasts
+    ├── context/              # Global AppContext provider
+    └── components/
+        ├── layout/           # Responsive Header, DriveSync, Export, Audio & Language dropdowns
+        ├── practice/         # Portal grid, session settings, 4 modes, feedback & summary
+        ├── words/            # SetsGrid, WordsTable, WordDetail
+        ├── stats/            # Analytics dashboard & shared FocusListPage
+        ├── modals/           # Word, Delete, Move/Copy, PDF, CSV, AI Prompt, Drive Conflict & Help modals
+        ├── common/           # LoadingScreen, Toasts, LevelBadge, Dropdown, SetSelector
+        └── print/            # Printable A4 study sheet
 ```
 
-## Notes on Implementation
-
-- **Tailwind CSS** and **sql.js** are loaded via CDN in `index.html` and cached by the Service Worker (`public/sw.js`) for offline PWA use.
-- **lucide-react** and **canvas-confetti** are installed via npm.
-- `.env.local` and `dist/` are gitignored so personal OAuth config and build artifacts stay out of version control.
+</details>
