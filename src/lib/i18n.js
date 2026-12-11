@@ -26,6 +26,8 @@ const en = {
   'audio.ttsDesc': 'Spoken English narration',
 
   'lang.title': 'App Language',
+  'theme.switchToDark': 'Switch to Dark Mode',
+  'theme.switchToLight': 'Switch to Light Mode',
 
   'help.buttonTitle': 'Help & About',
   'help.title': 'How LexiFlow Works',
@@ -492,6 +494,8 @@ const tr = {
   'audio.ttsDesc': 'Sesli İngilizce anlatım',
 
   'lang.title': 'Uygulama Dili',
+  'theme.switchToDark': 'Karanlık Moda Geç',
+  'theme.switchToLight': 'Aydınlık Moda Geç',
 
   'help.buttonTitle': 'Yardım & Hakkında',
   'help.title': 'LexiFlow Nasıl Çalışır',
@@ -958,6 +962,8 @@ const es = {
   'audio.ttsDesc': 'Narración en inglés hablado',
 
   'lang.title': 'Idioma de la App',
+  'theme.switchToDark': 'Cambiar a Modo Oscuro',
+  'theme.switchToLight': 'Cambiar a Modo Claro',
 
   'help.buttonTitle': 'Ayuda y Acerca de',
   'help.title': 'Cómo Funciona LexiFlow',
@@ -1424,6 +1430,8 @@ const de = {
   'audio.ttsDesc': 'Gesprochene englische Erzählung',
 
   'lang.title': 'App-Sprache',
+  'theme.switchToDark': 'Zum Dunkelmodus wechseln',
+  'theme.switchToLight': 'Zum Hellmodus wechseln',
 
   'help.buttonTitle': 'Hilfe & Über',
   'help.title': 'So funktioniert LexiFlow',
@@ -1890,6 +1898,8 @@ const fr = {
   'audio.ttsDesc': 'Narration en anglais parlé',
 
   'lang.title': "Langue de l'App",
+  'theme.switchToDark': 'Passer en Mode Sombre',
+  'theme.switchToLight': 'Passer en Mode Clair',
 
   'help.buttonTitle': 'Aide et À propos',
   'help.title': 'Comment Fonctionne LexiFlow',

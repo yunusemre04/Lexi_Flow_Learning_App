@@ -1,4 +1,4 @@
-import { HelpCircle, LineChart, Layers, Play, Sparkles } from 'lucide-react';
+import { HelpCircle, LineChart, Layers, Moon, Play, Sparkles, Sun } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import AudioDropdown from './AudioDropdown';
 import DriveSyncDropdown from './DriveSyncDropdown';
@@ -6,7 +6,7 @@ import ExportDropdown from './ExportDropdown';
 import LanguageDropdown from './LanguageDropdown';
 
 export default function Header() {
-  const { activeTab, switchTab, openHelpModal, drive, t } = useApp();
+  const { activeTab, switchTab, openHelpModal, drive, theme, audio, t } = useApp();
 
   let statusDotClass = 'bg-emerald-500';
   let statusText = t('app.workspaceSynced');
@@ -40,7 +40,7 @@ export default function Header() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <span className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-800 bg-clip-text text-transparent truncate">
+                <span className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-800 dark:from-indigo-400 dark:via-violet-400 dark:to-indigo-300 bg-clip-text text-transparent truncate">
                   LexiFlow
                 </span>
                 <span className="hidden sm:inline-block text-[11px] px-2 py-0.5 font-semibold text-slate-500 bg-slate-100 rounded-full flex-shrink-0">{t('app.tagline')}</span>
@@ -70,7 +70,19 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                theme.toggleTheme();
+              }}
+              className="p-2 sm:p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition"
+              title={theme.isDark ? t('theme.switchToLight') : t('theme.switchToDark')}
+              aria-label={theme.isDark ? t('theme.switchToLight') : t('theme.switchToDark')}
+            >
+              {theme.isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+            </button>
             <button
               onClick={openHelpModal}
               className="p-2 sm:p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition"

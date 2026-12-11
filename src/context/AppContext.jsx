@@ -5,6 +5,7 @@ import { useAudioSettings } from '../hooks/useAudioSettings';
 import { useDatabase } from '../hooks/useDatabase';
 import { useGoogleDriveSync } from '../hooks/useGoogleDriveSync';
 import { usePracticeSession } from '../hooks/usePracticeSession';
+import { useTheme } from '../hooks/useTheme';
 import { FOCUS_SET_ID, filterWords } from '../lib/filterWords';
 import { DEFAULT_LANGUAGE, translate } from '../lib/i18n';
 
@@ -33,6 +34,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const { toasts, showToast, dismissToast } = useToasts();
+  const theme = useTheme();
   const audio = useAudioSettings(showToast, t);
   const database = useDatabase(showToast, t);
   const drive = useGoogleDriveSync({ database, showToast, t });
@@ -296,6 +298,7 @@ export function AppProvider({ children }) {
       dismissToast,
       language,
       setLanguage,
+      theme,
       t,
       audio,
       database,
@@ -354,7 +357,7 @@ export function AppProvider({ children }) {
       clearPrintJob,
     }),
     [
-      toasts, showToast, dismissToast, language, setLanguage, t, audio, database, drive, practice, activeTab,
+      toasts, showToast, dismissToast, language, setLanguage, theme, t, audio, database, drive, practice, activeTab,
       switchTab, focusPageOpen, openFocusPage, closeFocusPage, practiceFocusList,
       detailWordId, openWordDetail, closeWordDetail, practiceSpecificWord, activeSetId, openSetWords,
       backToSetsGrid, wordModal, openAddWordModal, openEditWordModal, closeWordModal, deleteModal,

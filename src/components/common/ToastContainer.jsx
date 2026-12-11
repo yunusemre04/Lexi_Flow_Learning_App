@@ -19,7 +19,7 @@ function ToastItem({ toast, onDismiss }) {
 
   return (
     <div
-      className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold ${bg} transition-all transform duration-300 pointer-events-auto ${
+      className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl shadow-xl border border-white/10 text-xs font-semibold ${bg} transition-all transform duration-300 pointer-events-auto ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
       }`}
     >

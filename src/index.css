@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
 
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   margin: 0;
@@ -21,14 +29,426 @@ body {
   background: #94a3b8;
 }
 
+html.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
 .letter-slot.filled {
   border-color: #6366f1;
   background-color: #e0e7ff;
   color: #3730a3;
   transform: translateY(-2px);
 }
+html.dark .letter-slot.filled {
+  border-color: #818cf8;
+  background-color: rgba(99, 102, 241, 0.24);
+  color: #e0e7ff;
+}
 .letter-chip:active {
   transform: scale(0.92);
+}
+
+/* =========================================================================
+   Dark Mode Semantic Surface, Text, Border & Tinted Badge System
+   Scoped to html.dark #root (never affects print/PDF A4 output).
+   ========================================================================= */
+html.dark body {
+  background-color: #090e1a;
+  color: #f1f5f9;
+}
+
+/* Elevated surfaces */
+html.dark #root .bg-white {
+  background-color: #0f172a;
+}
+html.dark #root .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+html.dark #root .bg-slate-50 {
+  background-color: #162033;
+}
+html.dark #root .bg-slate-100 {
+  background-color: #1e293b;
+}
+html.dark #root .bg-slate-100\/90 {
+  background-color: rgba(30, 41, 59, 0.9);
+}
+html.dark #root .bg-slate-200 {
+  background-color: #334155;
+}
+html.dark #root .bg-slate-300 {
+  background-color: #475569;
+}
+
+/* Keep switch knobs bright white */
+html.dark #root [role="switch"] > span.bg-white {
+  background-color: #ffffff;
+}
+
+/* Borders & Dividers */
+html.dark #root .border-slate-100 {
+  border-color: #1e293b;
+}
+html.dark #root .border-slate-200 {
+  border-color: #243045;
+}
+html.dark #root .border-slate-200\/80 {
+  border-color: rgba(51, 65, 85, 0.75);
+}
+html.dark #root .border-slate-200\/70 {
+  border-color: rgba(51, 65, 85, 0.65);
+}
+html.dark #root .border-slate-300 {
+  border-color: #334155;
+}
+html.dark #root .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+
+/* Text hierarchy */
+html.dark #root .text-slate-900 {
+  color: #f8fafc;
+}
+html.dark #root .text-slate-800 {
+  color: #f1f5f9;
+}
+html.dark #root .text-slate-700 {
+  color: #e2e8f0;
+}
+html.dark #root .text-slate-600 {
+  color: #cbd5e1;
+}
+html.dark #root .text-slate-500 {
+  color: #94a3b8;
+}
+html.dark #root .text-slate-400 {
+  color: #64748b;
+}
+
+/* Indigo accents & soft surfaces */
+html.dark #root .bg-indigo-50,
+html.dark #root .bg-indigo-50\/70,
+html.dark #root .bg-indigo-50\/60,
+html.dark #root .bg-indigo-50\/50,
+html.dark #root .bg-indigo-50\/40 {
+  background-color: rgba(99, 102, 241, 0.14);
+}
+html.dark #root .bg-indigo-100,
+html.dark #root .bg-indigo-100\/60 {
+  background-color: rgba(99, 102, 241, 0.22);
+}
+html.dark #root .border-indigo-100,
+html.dark #root .border-indigo-200,
+html.dark #root .border-indigo-300 {
+  border-color: rgba(129, 140, 248, 0.35);
+}
+html.dark #root .text-indigo-900,
+html.dark #root .text-indigo-800 {
+  color: #e0e7ff;
+}
+html.dark #root .text-indigo-700,
+html.dark #root .text-indigo-600 {
+  color: #a5b4fc;
+}
+
+/* Rose accents & soft surfaces */
+html.dark #root .bg-rose-50,
+html.dark #root .bg-rose-50\/70,
+html.dark #root .bg-rose-50\/50,
+html.dark #root .bg-rose-50\/40 {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+html.dark #root .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+html.dark #root .border-rose-100,
+html.dark #root .border-rose-200,
+html.dark #root .border-rose-200\/80,
+html.dark #root .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.35);
+}
+html.dark #root .text-rose-900,
+html.dark #root .text-rose-800 {
+  color: #ffe4e6;
+}
+html.dark #root .text-rose-700,
+html.dark #root .text-rose-600 {
+  color: #fda4af;
+}
+
+/* Emerald accents & soft surfaces */
+html.dark #root .bg-emerald-50,
+html.dark #root .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html.dark #root .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+html.dark #root .border-emerald-100,
+html.dark #root .border-emerald-200,
+html.dark #root .border-emerald-200\/70,
+html.dark #root .border-emerald-300 {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+html.dark #root .text-emerald-900,
+html.dark #root .text-emerald-800 {
+  color: #d1fae5;
+}
+html.dark #root .text-emerald-700,
+html.dark #root .text-emerald-600 {
+  color: #6ee7b7;
+}
+
+/* Amber accents & soft surfaces */
+html.dark #root .bg-amber-50,
+html.dark #root .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+html.dark #root .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+html.dark #root .border-amber-200,
+html.dark #root .border-amber-300 {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+html.dark #root .text-amber-800,
+html.dark #root .text-amber-700,
+html.dark #root .text-amber-600 {
+  color: #fcd34d;
+}
+
+/* Sky, Teal, Purple, Violet & Fuchsia accents */
+html.dark #root .bg-sky-50,
+html.dark #root .bg-sky-50\/70 {
+  background-color: rgba(14, 165, 233, 0.14);
+}
+html.dark #root .bg-sky-100 {
+  background-color: rgba(14, 165, 233, 0.22);
+}
+html.dark #root .border-sky-100,
+html.dark #root .border-sky-200,
+html.dark #root .border-sky-300 {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+html.dark #root .text-sky-900,
+html.dark #root .text-sky-800,
+html.dark #root .text-sky-700,
+html.dark #root .text-sky-600 {
+  color: #7dd3fc;
+}
+
+html.dark #root .bg-teal-100 {
+  background-color: rgba(20, 184, 166, 0.22);
+}
+html.dark #root .border-teal-300 {
+  border-color: rgba(45, 212, 191, 0.35);
+}
+html.dark #root .text-teal-800 {
+  color: #5eead4;
+}
+
+html.dark #root .bg-purple-100,
+html.dark #root .bg-violet-100 {
+  background-color: rgba(139, 92, 246, 0.22);
+}
+html.dark #root .border-purple-300,
+html.dark #root .border-violet-200 {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+html.dark #root .text-purple-800,
+html.dark #root .text-violet-600 {
+  color: #c4b5fd;
+}
+
+html.dark #root .bg-fuchsia-50,
+html.dark #root .bg-fuchsia-50\/70 {
+  background-color: rgba(217, 70, 239, 0.14);
+}
+html.dark #root .bg-fuchsia-100 {
+  background-color: rgba(217, 70, 239, 0.22);
+}
+html.dark #root .border-fuchsia-100,
+html.dark #root .border-fuchsia-200 {
+  border-color: rgba(232, 121, 249, 0.35);
+}
+html.dark #root .text-fuchsia-900\/80,
+html.dark #root .text-fuchsia-700,
+html.dark #root .text-fuchsia-600 {
+  color: #f0abfc;
+}
+
+/* Interactive hover surfaces */
+html.dark #root .hover\:bg-slate-50:hover {
+  background-color: #162033;
+}
+html.dark #root .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+html.dark #root .hover\:bg-slate-200:hover {
+  background-color: #334155;
+}
+html.dark #root .hover\:bg-indigo-50:hover,
+html.dark #root .hover\:bg-indigo-50\/60:hover,
+html.dark #root .hover\:bg-indigo-50\/40:hover {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+html.dark #root .hover\:bg-indigo-100:hover,
+html.dark #root .hover\:bg-indigo-100\/70:hover {
+  background-color: rgba(99, 102, 241, 0.28);
+}
+html.dark #root .hover\:bg-rose-50:hover,
+html.dark #root .hover\:bg-rose-50\/40:hover {
+  background-color: rgba(244, 63, 94, 0.18);
+}
+html.dark #root .hover\:bg-rose-100:hover {
+  background-color: rgba(244, 63, 94, 0.26);
+}
+html.dark #root .hover\:bg-emerald-50:hover,
+html.dark #root .hover\:bg-emerald-100\/80:hover {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+html.dark #root .hover\:bg-amber-50:hover,
+html.dark #root .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+html.dark #root .hover\:bg-sky-50:hover {
+  background-color: rgba(14, 165, 233, 0.2);
+}
+html.dark #root .hover\:bg-violet-50:hover {
+  background-color: rgba(139, 92, 246, 0.2);
+}
+html.dark #root .hover\:bg-fuchsia-50:hover {
+  background-color: rgba(217, 70, 239, 0.2);
+}
+html.dark #root .hover\:text-slate-900:hover,
+html.dark #root .hover\:text-slate-700:hover {
+  color: #f8fafc;
+}
+html.dark #root .hover\:text-indigo-600:hover,
+html.dark #root .hover\:text-indigo-700:hover,
+html.dark #root .group:hover .group-hover\:text-indigo-600 {
+  color: #a5b4fc;
+}
+html.dark #root .group:hover .group-hover\:bg-indigo-600 {
+  background-color: #4f46e5;
+}
+html.dark #root .group:hover .group-hover\:text-white {
+  color: #ffffff;
+}
+html.dark #root .hover\:text-rose-600:hover,
+html.dark #root .hover\:text-rose-700:hover {
+  color: #fda4af;
+}
+html.dark #root .hover\:text-sky-700:hover {
+  color: #7dd3fc;
+}
+html.dark #root .hover\:text-amber-700:hover {
+  color: #fcd34d;
+}
+html.dark #root .hover\:text-emerald-700:hover {
+  color: #6ee7b7;
+}
+html.dark #root .hover\:text-violet-700:hover {
+  color: #c4b5fd;
+}
+html.dark #root .hover\:text-fuchsia-700:hover {
+  color: #f0abfc;
+}
+
+/* Interactive hover borders, focus borders & card elevation */
+html.dark #root .hover\:border-slate-300:hover {
+  border-color: #475569;
+}
+html.dark #root .hover\:border-indigo-200:hover,
+html.dark #root .hover\:border-indigo-300:hover {
+  border-color: rgba(129, 140, 248, 0.65);
+}
+html.dark #root .hover\:border-indigo-400:hover {
+  border-color: #818cf8;
+}
+html.dark #root .hover\:border-indigo-500:hover {
+  border-color: #6366f1;
+}
+html.dark #root .hover\:border-rose-200:hover,
+html.dark #root .hover\:border-rose-300:hover {
+  border-color: rgba(251, 113, 133, 0.65);
+}
+html.dark #root .hover\:border-rose-400:hover {
+  border-color: #fb7185;
+}
+html.dark #root .hover\:shadow-md:hover {
+  box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.65), 0 4px 10px -4px rgba(99, 102, 241, 0.18);
+}
+html.dark #root .bg-white.hover\:border-indigo-400:hover {
+  background-color: #141e33;
+}
+html.dark #root .bg-indigo-50\/50.hover\:border-indigo-400:hover {
+  background-color: rgba(99, 102, 241, 0.22);
+}
+html.dark #root .bg-rose-50\/50.hover\:border-rose-400:hover {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+
+/* Filled puzzle slots */
+html.dark #root .letter-slot.filled {
+  border-color: #818cf8;
+  background-color: rgba(99, 102, 241, 0.24);
+  color: #e0e7ff;
+}
+
+/* Deeper modal backdrop & soft shadows on dark backgrounds */
+html.dark #root .bg-slate-900\/60 {
+  background-color: rgba(2, 6, 23, 0.78);
+}
+html.dark #root .shadow-indigo-200,
+html.dark #root .shadow-indigo-300,
+html.dark #root .shadow-rose-200,
+html.dark #root .shadow-sky-200,
+html.dark #root .shadow-amber-200,
+html.dark #root .shadow-fuchsia-200,
+html.dark #root .shadow-emerald-100 {
+  --tw-shadow-color: rgba(2, 6, 23, 0.65);
+}
+
+/* Form inputs & textareas */
+html.dark #root input:where(:not([type='checkbox']):not([type='radio'])),
+html.dark #root textarea,
+html.dark #root select {
+  background-color: #0b1220;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+html.dark #root input::placeholder,
+html.dark #root textarea::placeholder {
+  color: #64748b;
+}
+
+/* Focus borders & focus rings (placed after base input rules so focus always wins) */
+html.dark #root .focus\:border-indigo-600:focus {
+  border-color: #818cf8;
+}
+html.dark #root .focus\:border-fuchsia-400:focus,
+html.dark #root .focus\:border-fuchsia-500:focus {
+  border-color: #e879f9;
+}
+html.dark #root .focus\:border-rose-500:focus {
+  border-color: #fb7185;
+}
+html.dark #root .ring-indigo-100,
+html.dark #root .focus\:ring-indigo-100:focus {
+  --tw-ring-color: rgba(99, 102, 241, 0.35);
+}
+html.dark #root .focus\:ring-fuchsia-100:focus {
+  --tw-ring-color: rgba(217, 70, 239, 0.35);
+}
+html.dark #root .focus\:ring-rose-100:focus {
+  --tw-ring-color: rgba(244, 63, 94, 0.35);
 }
 
 /* Print Stylesheet for High-Precision PDF Study Sheets */
@@ -37,10 +457,14 @@ body {
     size: A4 portrait;
     margin: 10mm 12mm;
   }
-  body {
+  html,
+  html.dark,
+  body,
+  html.dark body {
     background-color: #ffffff !important;
     color: #0f172a !important;
     font-size: 10pt !important;
+    color-scheme: light !important;
   }
   .no-print {
     display: none !important;
@@ -50,6 +474,8 @@ body {
     visibility: visible !important;
     position: static !important;
     width: 100% !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
   }
   .print-page-break-inside-avoid {
     page-break-inside: avoid;
