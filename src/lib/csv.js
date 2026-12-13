@@ -137,13 +137,27 @@ const VALID_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const DEFAULT_IMG =
   'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&auto=format&fit=crop&q=80';
 
+function stripMarkdownCodeFences(rawText) {
+  if (!rawText) return '';
+  let text = rawText;
+  if (text.charCodeAt(0) === 0xfeff) {
+    text = text.slice(1);
+  }
+  const fenceMatch = text.match(/(?:^|\r?\n)```(?:csv|txt|text)?[ \t]*\r?\n([\s\S]*?)\r?\n?```(?:\s*$|\r?\n)/i);
+  if (fenceMatch && fenceMatch[1]) {
+    return fenceMatch[1].trim();
+  }
+  return text;
+}
+
 /**
  * Parses raw CSV text into normalized word rows plus a summary, using the same
  * flexible header-detection rules as the original importer. Does NOT touch the
  * database itself — callers decide how to merge (see useDatabase.importCsv).
  */
 export function parseVocabularyCsv(rawText) {
-  const parsedRows = parseCsvText(rawText);
+  const cleanedText = stripMarkdownCodeFences(rawText);
+  const parsedRows = parseCsvText(cleanedText);
   if (parsedRows.length === 0) {
     return { entries: [], skippedCount: 0, totalProcessed: 0 };
   }

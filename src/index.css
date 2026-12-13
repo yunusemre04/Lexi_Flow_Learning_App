@@ -382,6 +382,9 @@ html.dark #root .hover\:border-rose-300:hover {
 html.dark #root .hover\:border-rose-400:hover {
   border-color: #fb7185;
 }
+html.dark #root .hover\:border-amber-300:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+}
 html.dark #root .hover\:shadow-md:hover {
   box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.65), 0 4px 10px -4px rgba(99, 102, 241, 0.18);
 }
@@ -440,6 +443,9 @@ html.dark #root .focus\:border-fuchsia-500:focus {
 html.dark #root .focus\:border-rose-500:focus {
   border-color: #fb7185;
 }
+html.dark #root .focus\:border-amber-500:focus {
+  border-color: #fbbf24;
+}
 html.dark #root .ring-indigo-100,
 html.dark #root .focus\:ring-indigo-100:focus {
   --tw-ring-color: rgba(99, 102, 241, 0.35);
@@ -449,6 +455,9 @@ html.dark #root .focus\:ring-fuchsia-100:focus {
 }
 html.dark #root .focus\:ring-rose-100:focus {
   --tw-ring-color: rgba(244, 63, 94, 0.35);
+}
+html.dark #root .focus\:ring-amber-100:focus {
+  --tw-ring-color: rgba(245, 158, 11, 0.35);
 }
 
 /* Print Stylesheet for High-Precision PDF Study Sheets */

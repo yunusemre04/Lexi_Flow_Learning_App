@@ -225,8 +225,18 @@ export function useDatabase(showToast, t) {
   );
 
   const importCsv = useCallback(
-    async (file, { targetSetIds = [], newSetName = '' } = {}) => {
-      const rawText = await file.text();
+    async (source, { targetSetIds = [], newSetName = '', sourceName = '' } = {}) => {
+      const isString = typeof source === 'string';
+      const rawText = isString ? source : await source.text();
+      const resolvedFileName = isString
+        ? sourceName || t('csvImportModal.pastedSourceName')
+        : source?.name || sourceName || 'import.csv';
+
+      if (!rawText || !rawText.trim()) {
+        showToast(t('toast.csvEmpty'), 'error');
+        return null;
+      }
+
       let parsed;
       try {
         parsed = parseVocabularyCsv(rawText);
@@ -328,7 +338,7 @@ export function useDatabase(showToast, t) {
       refreshAll();
 
       return {
-        fileName: file.name,
+        fileName: resolvedFileName,
         addedCount,
         preservedCount,
         enrichedCount,

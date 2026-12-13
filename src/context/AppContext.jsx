@@ -257,13 +257,14 @@ export function AppProvider({ children }) {
   );
 
   const handleCsvImport = useCallback(
-    async (file, options) => {
-      const summary = await database.importCsv(file, options);
-      setCsvImportModalOpen(false);
+    async (source, options) => {
+      const summary = await database.importCsv(source, options);
       if (summary) {
+        setCsvImportModalOpen(false);
         audio.playSuccess();
         setCsvSummary(summary);
       }
+      return summary;
     },
     [database, audio]
   );
