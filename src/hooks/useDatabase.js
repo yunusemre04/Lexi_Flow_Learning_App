@@ -6,13 +6,25 @@ import {
   deleteWord,
   deleteWords,
   findOrCreateSetByName,
+  getAllGrammarProgress,
+  getAllReadingProgress,
   getAllSets,
   getAllWords,
+  importWordPackBatch,
   initWorkspace,
   insertWord,
+  markGrammarLessonOpened,
+  markGrammarLessonStudied,
+  markReadingLessonOpened,
+  markReadingLessonStudied,
+  recordReadingExamResult,
   removeWordsFromSet,
   renameSet,
+  resetGrammarTopicProgress,
+  resetReadingLevelProgress,
   restoreDatabaseFromBytes,
+  updateGrammarQuestionStats,
+  updateReadingQuestionStats,
   updateWord,
   updateWordPracticeStats,
 } from '../lib/db';
@@ -25,6 +37,12 @@ export function useDatabase(showToast, t) {
   const [ready, setReady] = useState(false);
   const [words, setWords] = useState([]);
   const [sets, setSets] = useState([]);
+  const [grammarProgress, setGrammarProgress] = useState({ questionProgress: {}, lessonProgress: {} });
+  const [readingProgress, setReadingProgress] = useState({
+    lessonProgress: {},
+    examProgress: {},
+    questionProgress: {},
+  });
   const [startupError, setStartupError] = useState(false);
   const [dataVersion, setDataVersion] = useState(0);
 
@@ -38,10 +56,22 @@ export function useDatabase(showToast, t) {
     setSets(getAllSets(dbRef.current));
   }, []);
 
+  const refreshGrammarProgress = useCallback(() => {
+    if (!dbRef.current) return;
+    setGrammarProgress(getAllGrammarProgress(dbRef.current));
+  }, []);
+
+  const refreshReadingProgress = useCallback(() => {
+    if (!dbRef.current) return;
+    setReadingProgress(getAllReadingProgress(dbRef.current));
+  }, []);
+
   const refreshAll = useCallback(() => {
     refreshWords();
     refreshSets();
-  }, [refreshWords, refreshSets]);
+    refreshGrammarProgress();
+    refreshReadingProgress();
+  }, [refreshWords, refreshSets, refreshGrammarProgress, refreshReadingProgress]);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,6 +81,8 @@ export function useDatabase(showToast, t) {
         dbRef.current = db;
         setWords(getAllWords(db));
         setSets(getAllSets(db));
+        setGrammarProgress(getAllGrammarProgress(db));
+        setReadingProgress(getAllReadingProgress(db));
         setReady(true);
       })
       .catch((err) => {
@@ -131,6 +163,142 @@ export function useDatabase(showToast, t) {
       }
     },
     [persist, refreshWords]
+  );
+
+  // ---- Grammar Progress ------------------------------------------------
+
+  const recordGrammarAttempt = useCallback(
+    async (questionId, topicId, questionType, wasCorrect) => {
+      if (!dbRef.current) return;
+      try {
+        updateGrammarQuestionStats(dbRef.current, { questionId, topicId, questionType, wasCorrect });
+        refreshGrammarProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to update grammar stats:', err);
+      }
+    },
+    [persist, refreshGrammarProgress]
+  );
+
+  const openGrammarLesson = useCallback(
+    async (topicId) => {
+      if (!dbRef.current || !topicId) return;
+      try {
+        markGrammarLessonOpened(dbRef.current, topicId);
+        refreshGrammarProgress();
+        await persist({ markLocalChange: false });
+      } catch (err) {
+        console.error('Failed to mark grammar lesson opened:', err);
+      }
+    },
+    [persist, refreshGrammarProgress]
+  );
+
+  const setGrammarLessonStudied = useCallback(
+    async (topicId, studied = true) => {
+      if (!dbRef.current || !topicId) return;
+      try {
+        markGrammarLessonStudied(dbRef.current, topicId, studied);
+        refreshGrammarProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to update grammar lesson status:', err);
+      }
+    },
+    [persist, refreshGrammarProgress]
+  );
+
+  const resetGrammarTopic = useCallback(
+    async (topicId) => {
+      if (!dbRef.current || !topicId) return;
+      try {
+        resetGrammarTopicProgress(dbRef.current, topicId);
+        refreshGrammarProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to reset grammar topic progress:', err);
+      }
+    },
+    [persist, refreshGrammarProgress]
+  );
+
+  // ---- Reading Progress ------------------------------------------------
+
+  const recordReadingAttempt = useCallback(
+    async (questionId, levelId, examId, questionType, wasCorrect) => {
+      if (!dbRef.current) return;
+      try {
+        updateReadingQuestionStats(dbRef.current, {
+          questionId,
+          levelId,
+          examId,
+          questionType,
+          wasCorrect,
+        });
+        refreshReadingProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to update reading stats:', err);
+      }
+    },
+    [persist, refreshReadingProgress]
+  );
+
+  const saveReadingExamResult = useCallback(
+    async (examId, levelId, examNumber, score, total) => {
+      if (!dbRef.current || !examId) return;
+      try {
+        recordReadingExamResult(dbRef.current, { examId, levelId, examNumber, score, total });
+        refreshReadingProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to save reading exam result:', err);
+      }
+    },
+    [persist, refreshReadingProgress]
+  );
+
+  const openReadingLesson = useCallback(
+    async (levelId) => {
+      if (!dbRef.current || !levelId) return;
+      try {
+        markReadingLessonOpened(dbRef.current, levelId);
+        refreshReadingProgress();
+        await persist({ markLocalChange: false });
+      } catch (err) {
+        console.error('Failed to mark reading lesson opened:', err);
+      }
+    },
+    [persist, refreshReadingProgress]
+  );
+
+  const setReadingLessonStudied = useCallback(
+    async (levelId, studied = true) => {
+      if (!dbRef.current || !levelId) return;
+      try {
+        markReadingLessonStudied(dbRef.current, levelId, studied);
+        refreshReadingProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to update reading lesson status:', err);
+      }
+    },
+    [persist, refreshReadingProgress]
+  );
+
+  const resetReadingLevel = useCallback(
+    async (levelId) => {
+      if (!dbRef.current || !levelId) return;
+      try {
+        resetReadingLevelProgress(dbRef.current, levelId);
+        refreshReadingProgress();
+        await persist();
+      } catch (err) {
+        console.error('Failed to reset reading level progress:', err);
+      }
+    },
+    [persist, refreshReadingProgress]
   );
 
   // ---- Sets ------------------------------------------------------------
@@ -349,6 +517,19 @@ export function useDatabase(showToast, t) {
     [persist, refreshAll, showToast, t]
   );
 
+  const importWordPack = useCallback(
+    async (payload) => {
+      if (!dbRef.current) {
+        throw new Error('Database not ready');
+      }
+      const summary = importWordPackBatch(dbRef.current, payload);
+      await persist();
+      refreshAll();
+      return summary;
+    },
+    [persist, refreshAll]
+  );
+
   const backupDb = useCallback(() => {
     if (!dbRef.current) {
       showToast(t('toast.dbNotReady'), 'error');
@@ -387,6 +568,8 @@ export function useDatabase(showToast, t) {
     startupError,
     words,
     sets,
+    grammarProgress,
+    readingProgress,
     dataVersion,
     exportBytes,
     replaceFromBytes,
@@ -395,6 +578,15 @@ export function useDatabase(showToast, t) {
     removeWord,
     removeWords,
     recordAttempt,
+    recordGrammarAttempt,
+    openGrammarLesson,
+    setGrammarLessonStudied,
+    resetGrammarTopic,
+    recordReadingAttempt,
+    saveReadingExamResult,
+    openReadingLesson,
+    setReadingLessonStudied,
+    resetReadingLevel,
     addSet,
     editSet,
     removeSet,
@@ -402,6 +594,7 @@ export function useDatabase(showToast, t) {
     moveWordsToSet,
     exportCsv,
     importCsv,
+    importWordPack,
     backupDb,
     restoreDb,
   };

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
-export default function ExportDropdown() {
+export default function ExportDropdown({ mobileTopClass = 'top-[4.25rem]' }) {
   const { database, openPdfModal, openCsvExportModal, openCsvImportModal, openCsvPromptModal, t } = useApp();
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -90,7 +90,7 @@ export default function ExportDropdown() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-3 top-[4.25rem] sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72 rounded-2xl bg-white shadow-2xl border border-slate-200 py-2 z-50 transition-all origin-top-right max-h-[82vh] overflow-y-auto custom-scrollbar">
+        <div className={`fixed inset-x-3 ${mobileTopClass} sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72 rounded-2xl bg-white shadow-2xl border border-slate-200 py-2 z-50 transition-all origin-top-right max-h-[82vh] overflow-y-auto custom-scrollbar`}>
           {items.map((item) => (
             <div key={item.key}>
               {item.divider && <div className="border-t border-slate-100 my-1" />}

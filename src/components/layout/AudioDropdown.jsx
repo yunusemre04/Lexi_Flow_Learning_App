@@ -22,7 +22,7 @@ function ToggleSwitch({ on, onClick }) {
   );
 }
 
-export default function AudioDropdown() {
+export default function AudioDropdown({ mobileTopClass = 'top-[4.25rem]' }) {
   const { audio, t } = useApp();
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -66,7 +66,7 @@ export default function AudioDropdown() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-3 top-[4.25rem] sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72 rounded-2xl bg-white shadow-2xl border border-slate-200 p-3 z-50 transition-all origin-top-right">
+        <div className={`fixed inset-x-3 ${mobileTopClass} sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72 rounded-2xl bg-white shadow-2xl border border-slate-200 p-3 z-50 transition-all origin-top-right`}>
           <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-100 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{t('audio.title')}</span>
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${statusClass}`}>{statusLabel}</span>

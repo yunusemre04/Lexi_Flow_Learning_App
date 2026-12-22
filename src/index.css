@@ -54,6 +54,24 @@ html.dark .letter-slot.filled {
   transform: scale(0.92);
 }
 
+.grammar-word-chip {
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.grammar-word-chip:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.reading-evidence-highlight {
+  background-color: #fef3c7;
+  color: #78350f;
+  border-radius: 0.3rem;
+  padding: 0.05rem 0.2rem;
+}
+html.dark #root .reading-evidence-highlight {
+  background-color: rgba(245, 158, 11, 0.28);
+  color: #fde68a;
+}
+
 /* =========================================================================
    Dark Mode Semantic Surface, Text, Border & Tinted Badge System
    Scoped to html.dark #root (never affects print/PDF A4 output).
@@ -210,12 +228,25 @@ html.dark #root .bg-amber-50,
 html.dark #root .bg-amber-50\/70 {
   background-color: rgba(245, 158, 11, 0.14);
 }
+html.dark #root .bg-amber-50\/50 {
+  background-color: rgba(245, 158, 11, 0.1);
+}
 html.dark #root .bg-amber-100 {
   background-color: rgba(245, 158, 11, 0.22);
+}
+html.dark #root .bg-amber-200\/60 {
+  background-color: rgba(245, 158, 11, 0.28);
 }
 html.dark #root .border-amber-200,
 html.dark #root .border-amber-300 {
   border-color: rgba(251, 191, 36, 0.35);
+}
+html.dark #root .border-amber-400,
+html.dark #root .border-amber-500 {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+html.dark #root .text-amber-900 {
+  color: #fef3c7;
 }
 html.dark #root .text-amber-800,
 html.dark #root .text-amber-700,
@@ -223,10 +254,53 @@ html.dark #root .text-amber-600 {
   color: #fcd34d;
 }
 
+/* Orange accents & distinct Grammar Lesson Box surfaces */
+html.dark #root .bg-orange-50,
+html.dark #root .bg-orange-50\/70,
+html.dark #root .bg-orange-50\/50 {
+  background-color: rgba(249, 115, 22, 0.14);
+}
+html.dark #root .bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.22);
+}
+html.dark #root .border-orange-200,
+html.dark #root .border-orange-300 {
+  border-color: rgba(251, 146, 60, 0.35);
+}
+html.dark #root .text-orange-800,
+html.dark #root .text-orange-700 {
+  color: #fdba74;
+}
+html.dark #root .from-amber-50 {
+  --tw-gradient-from: rgba(120, 53, 15, 0.42) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(120, 53, 15, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+html.dark #root .via-amber-50 {
+  --tw-gradient-to: rgba(146, 64, 14, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(146, 64, 14, 0.32) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+html.dark #root .to-orange-50 {
+  --tw-gradient-to: rgba(154, 52, 18, 0.38) var(--tw-gradient-to-position);
+}
+html.dark #root .grammar-lesson-card,
+html.dark #root .bg-gradient-to-br.from-amber-50.to-orange-50 {
+  background-image: linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(146, 64, 14, 0.3) 52%, rgba(154, 52, 18, 0.38));
+  border-color: rgba(251, 191, 36, 0.55);
+}
+html.dark #root .grammar-lesson-card:hover,
+html.dark #root .bg-gradient-to-br.from-amber-50.to-orange-50:hover {
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.65), 0 4px 12px -4px rgba(245, 158, 11, 0.25);
+}
+
 /* Sky, Teal, Purple, Violet & Fuchsia accents */
 html.dark #root .bg-sky-50,
 html.dark #root .bg-sky-50\/70 {
   background-color: rgba(14, 165, 233, 0.14);
+}
+html.dark #root .bg-sky-50\/50 {
+  background-color: rgba(14, 165, 233, 0.1);
 }
 html.dark #root .bg-sky-100 {
   background-color: rgba(14, 165, 233, 0.22);
@@ -243,25 +317,39 @@ html.dark #root .text-sky-600 {
   color: #7dd3fc;
 }
 
+html.dark #root .bg-teal-50 {
+  background-color: rgba(20, 184, 166, 0.14);
+}
 html.dark #root .bg-teal-100 {
   background-color: rgba(20, 184, 166, 0.22);
 }
+html.dark #root .border-teal-200,
 html.dark #root .border-teal-300 {
   border-color: rgba(45, 212, 191, 0.35);
 }
-html.dark #root .text-teal-800 {
+html.dark #root .text-teal-800,
+html.dark #root .text-teal-700 {
   color: #5eead4;
 }
 
+html.dark #root .bg-violet-50 {
+  background-color: rgba(139, 92, 246, 0.14);
+}
+html.dark #root .bg-violet-50\/50 {
+  background-color: rgba(139, 92, 246, 0.1);
+}
 html.dark #root .bg-purple-100,
 html.dark #root .bg-violet-100 {
   background-color: rgba(139, 92, 246, 0.22);
 }
 html.dark #root .border-purple-300,
-html.dark #root .border-violet-200 {
+html.dark #root .border-violet-100,
+html.dark #root .border-violet-200,
+html.dark #root .border-violet-300 {
   border-color: rgba(167, 139, 250, 0.35);
 }
 html.dark #root .text-purple-800,
+html.dark #root .text-violet-700,
 html.dark #root .text-violet-600 {
   color: #c4b5fd;
 }
@@ -284,6 +372,9 @@ html.dark #root .text-fuchsia-600 {
 }
 
 /* Interactive hover surfaces */
+html.dark #root .hover\:bg-white:hover {
+  background-color: #0f172a;
+}
 html.dark #root .hover\:bg-slate-50:hover {
   background-color: #162033;
 }
@@ -310,6 +401,7 @@ html.dark #root .hover\:bg-rose-100:hover {
   background-color: rgba(244, 63, 94, 0.26);
 }
 html.dark #root .hover\:bg-emerald-50:hover,
+html.dark #root .hover\:bg-emerald-100:hover,
 html.dark #root .hover\:bg-emerald-100\/80:hover {
   background-color: rgba(16, 185, 129, 0.22);
 }
@@ -319,6 +411,9 @@ html.dark #root .hover\:bg-amber-100:hover {
 }
 html.dark #root .hover\:bg-sky-50:hover {
   background-color: rgba(14, 165, 233, 0.2);
+}
+html.dark #root .hover\:bg-teal-50:hover {
+  background-color: rgba(20, 184, 166, 0.2);
 }
 html.dark #root .hover\:bg-violet-50:hover {
   background-color: rgba(139, 92, 246, 0.2);
@@ -382,8 +477,23 @@ html.dark #root .hover\:border-rose-300:hover {
 html.dark #root .hover\:border-rose-400:hover {
   border-color: #fb7185;
 }
+html.dark #root .hover\:border-emerald-400:hover {
+  border-color: #34d399;
+}
+html.dark #root .hover\:border-teal-400:hover {
+  border-color: #2dd4bf;
+}
+html.dark #root .hover\:border-violet-400:hover {
+  border-color: #a78bfa;
+}
 html.dark #root .hover\:border-amber-300:hover {
   border-color: rgba(251, 191, 36, 0.65);
+}
+html.dark #root .hover\:border-amber-400:hover {
+  border-color: #fbbf24;
+}
+html.dark #root .hover\:border-amber-500:hover {
+  border-color: #f59e0b;
 }
 html.dark #root .hover\:shadow-md:hover {
   box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.65), 0 4px 10px -4px rgba(99, 102, 241, 0.18);

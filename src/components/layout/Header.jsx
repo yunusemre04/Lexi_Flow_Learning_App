@@ -1,12 +1,11 @@
-import { HelpCircle, LineChart, Layers, Moon, Play, Sparkles, Sun } from 'lucide-react';
+import { HelpCircle, LineChart, Layers, PackagePlus, Play, Sparkles } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import AudioDropdown from './AudioDropdown';
 import DriveSyncDropdown from './DriveSyncDropdown';
 import ExportDropdown from './ExportDropdown';
-import LanguageDropdown from './LanguageDropdown';
+import MobileSettingsDropdown from './MobileSettingsDropdown';
 
 export default function Header() {
-  const { activeTab, switchTab, openHelpModal, drive, theme, audio, t } = useApp();
+  const { activeTab, switchTab, openHelpModal, drive, t } = useApp();
 
   let statusDotClass = 'bg-emerald-500';
   let statusText = t('app.workspaceSynced');
@@ -27,6 +26,7 @@ export default function Header() {
   const NAV_ITEMS = [
     { key: 'practice', label: t('nav.portal'), Icon: Play },
     { key: 'words', label: t('nav.library'), Icon: Layers },
+    { key: 'packs', label: t('nav.wordPacks'), Icon: PackagePlus },
     { key: 'stats', label: t('nav.analytics'), Icon: LineChart },
   ];
 
@@ -59,7 +59,7 @@ export default function Header() {
                 <button
                   key={key}
                   onClick={() => switchTab(key)}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center space-x-2 ${
+                  className={`px-2.5 lg:px-4 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-all flex items-center space-x-1.5 lg:space-x-2 whitespace-nowrap ${
                     active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900 font-medium'
                   }`}
                 >
@@ -70,43 +70,34 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+          {/* Unified toolbar (mobile & desktop): Help, Cloud Sync, Export, and Settings popover */}
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <button
               type="button"
-              onClick={() => {
-                audio.playClick();
-                theme.toggleTheme();
-              }}
-              className="p-2 sm:p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition"
-              title={theme.isDark ? t('theme.switchToLight') : t('theme.switchToDark')}
-              aria-label={theme.isDark ? t('theme.switchToLight') : t('theme.switchToDark')}
-            >
-              {theme.isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button
               onClick={openHelpModal}
               className="p-2 sm:p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition"
               title={t('help.buttonTitle')}
+              aria-label={t('help.buttonTitle')}
             >
               <HelpCircle className="w-4 h-4" />
             </button>
-            <LanguageDropdown />
-            <AudioDropdown />
             <DriveSyncDropdown />
             <ExportDropdown />
+            <MobileSettingsDropdown />
           </div>
         </div>
 
-        <div className="flex md:hidden border-t border-slate-200 py-2 justify-around">
+        <div className="flex md:hidden border-t border-slate-200 py-2 gap-1">
           {NAV_ITEMS.map(({ key, label, Icon }) => {
             const active = activeTab === key;
             return (
               <button
                 key={key}
                 onClick={() => switchTab(key)}
-                className={`text-xs font-medium flex flex-col items-center ${active ? 'text-indigo-600 font-bold' : 'text-slate-500'}`}
+                className={`flex-1 min-w-0 px-1 text-[11px] sm:text-xs font-medium flex flex-col items-center ${active ? 'text-indigo-600 font-bold' : 'text-slate-500'}`}
               >
-                <Icon className="w-4 h-4 mb-0.5" /> {label}
+                <Icon className="w-4 h-4 mb-0.5 flex-shrink-0" />
+                <span className="truncate max-w-full">{label}</span>
               </button>
             );
           })}

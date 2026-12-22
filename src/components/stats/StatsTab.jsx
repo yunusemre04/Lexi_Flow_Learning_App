@@ -1,9 +1,26 @@
-import { Activity, AlertCircle, ArrowRight, Award, BarChart2, BookMarked, Layers, Target, Volume2 } from 'lucide-react';
+import { useState } from 'react';
+import {
+  Activity,
+  AlertCircle,
+  ArrowRight,
+  Award,
+  BarChart2,
+  BookMarked,
+  BookOpen,
+  FileText,
+  GraduationCap,
+  Layers,
+  LayoutGrid,
+  Target,
+  Volume2,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CEFR_LEVELS } from '../../lib/levels';
 import { FOCUS_SET_ID, filterWords } from '../../lib/filterWords';
 import LevelBadge from '../common/LevelBadge';
 import FocusListPage from './FocusListPage';
+import GrammarStatsSection from './GrammarStatsSection';
+import ReadingStatsSection from './ReadingStatsSection';
 
 export default function StatsTab() {
   const {
@@ -12,9 +29,12 @@ export default function StatsTab() {
     focusPageOpen,
     openFocusPage,
     closeFocusPage,
+    switchTab,
+    grammar,
     audio,
     t,
   } = useApp();
+  const [sectionFilter, setSectionFilter] = useState('all'); // 'all' | 'vocabulary' | 'grammar' | 'reading'
   const words = database.words;
   const allFocusWords = filterWords(words, { setId: FOCUS_SET_ID });
 
@@ -37,8 +57,78 @@ export default function StatsTab() {
 
   const pct = (n) => (totalWords > 0 ? (n / totalWords) * 100 : 0);
 
+  const sections = [
+    { key: 'all', label: t('stats.filterAll'), Icon: LayoutGrid },
+    { key: 'vocabulary', label: t('nav.vocabulary'), Icon: BookOpen },
+    { key: 'grammar', label: t('nav.grammar'), Icon: GraduationCap },
+    { key: 'reading', label: t('nav.reading'), Icon: FileText },
+  ];
+
+  const showVocab = sectionFilter === 'all' || sectionFilter === 'vocabulary';
+  const showGrammar = sectionFilter === 'all' || sectionFilter === 'grammar';
+  const showReading = sectionFilter === 'all' || sectionFilter === 'reading';
+
   return (
-    <section className="space-y-6">
+    <section className="space-y-8">
+      <div className="flex justify-center sm:justify-start">
+        <div
+          role="tablist"
+          aria-label={t('nav.analytics')}
+          className="inline-flex flex-wrap sm:flex-nowrap w-full sm:w-auto items-center gap-1 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200 shadow-sm"
+        >
+          {sections.map(({ key, label, Icon }) => {
+            const active = sectionFilter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  audio.playClick();
+                  setSectionFilter(key);
+                }}
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  active
+                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white'
+                }`}
+              >
+                <Icon className="w-4 h-4 flex-shrink-0" />
+                <span className="whitespace-nowrap">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {showVocab && (
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center flex-shrink-0">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                {t('stats.vocabSectionTitle')}
+              </h2>
+              <p className="text-xs text-slate-500">{t('stats.vocabSectionSubtitle')}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              grammar.setPortalCategory('vocabulary');
+              switchTab('practice');
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex-shrink-0"
+          >
+            <span>{t('stats.openVocabulary')}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 mb-2">
@@ -190,6 +280,20 @@ export default function StatsTab() {
           </div>
         )}
       </div>
+      </div>
+      )}
+
+      {showGrammar && (
+        <div className={showVocab ? 'pt-6 border-t border-slate-200' : ''}>
+          <GrammarStatsSection />
+        </div>
+      )}
+
+      {showReading && (
+        <div className={showVocab || showGrammar ? 'pt-6 border-t border-slate-200' : ''}>
+          <ReadingStatsSection />
+        </div>
+      )}
     </section>
   );
 }

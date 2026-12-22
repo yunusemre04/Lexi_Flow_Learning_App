@@ -4,7 +4,9 @@ import { useToasts } from '../hooks/useToasts';
 import { useAudioSettings } from '../hooks/useAudioSettings';
 import { useDatabase } from '../hooks/useDatabase';
 import { useGoogleDriveSync } from '../hooks/useGoogleDriveSync';
+import { useGrammarSession } from '../hooks/useGrammarSession';
 import { usePracticeSession } from '../hooks/usePracticeSession';
+import { useReadingSession } from '../hooks/useReadingSession';
 import { useTheme } from '../hooks/useTheme';
 import { FOCUS_SET_ID, filterWords } from '../lib/filterWords';
 import { DEFAULT_LANGUAGE, translate } from '../lib/i18n';
@@ -46,12 +48,36 @@ export function AppProvider({ children }) {
     t,
     confettiFn: confetti,
   });
+  const grammar = useGrammarSession({
+    grammarProgress: database.grammarProgress,
+    recordGrammarAttempt: database.recordGrammarAttempt,
+    openGrammarLesson: database.openGrammarLesson,
+    setGrammarLessonStudied: database.setGrammarLessonStudied,
+    resetGrammarTopic: database.resetGrammarTopic,
+    audio,
+    showToast,
+    t,
+    confettiFn: confetti,
+  });
+  const reading = useReadingSession({
+    readingProgress: database.readingProgress,
+    recordReadingAttempt: database.recordReadingAttempt,
+    saveReadingExamResult: database.saveReadingExamResult,
+    openReadingLesson: database.openReadingLesson,
+    setReadingLessonStudied: database.setReadingLessonStudied,
+    resetReadingLevel: database.resetReadingLevel,
+    audio,
+    showToast,
+    t,
+    confettiFn: confetti,
+  });
 
   const [activeTab, setActiveTab] = useState('practice');
   const [focusPageOpen, setFocusPageOpen] = useState(false);
   const [detailWordId, setDetailWordId] = useState(null);
   // Library navigation: null = show the Sets grid; 'all' = every word; a number = one specific set.
   const [activeSetId, setActiveSetId] = useState(null);
+  const [activePackId, setActivePackId] = useState(null);
   const [wordsFilter, setWordsFilter] = useState({ search: '', level: 'all', mastery: 'all' });
   const [wordModal, setWordModal] = useState({ open: false, editingId: null, defaultSetId: null });
   const [deleteModal, setDeleteModal] = useState({ open: false, id: null, english: '' });
@@ -68,10 +94,15 @@ export function AppProvider({ children }) {
     audio.playClick();
     setDetailWordId(null);
     if (tab === 'words') setActiveSetId(null); // nav click always returns to the Sets grid
-    if (tab === 'practice') practice.setSettingsOpen(false); // nav click returns to Portal mode grid
+    if (tab === 'packs') setActivePackId(null); // nav click always returns to the Word Packs grid
+    if (tab === 'practice') {
+      practice.setSettingsOpen(false); // nav click returns to Portal mode grid
+      grammar.backToTopics();
+      reading.backToLevels();
+    }
     if (tab === 'stats') setFocusPageOpen(false);
     setActiveTab(tab);
-  }, [audio, practice]);
+  }, [audio, practice, grammar, reading]);
 
   const openWordDetail = useCallback(
     (id) => {
@@ -89,10 +120,11 @@ export function AppProvider({ children }) {
   const practiceSpecificWord = useCallback(
     (word) => {
       setDetailWordId(null);
+      grammar.setPortalCategory('vocabulary');
       setActiveTab('practice');
       practice.startPracticeForWord(word);
     },
-    [practice]
+    [grammar, practice]
   );
 
   const openSetWords = useCallback(
@@ -110,6 +142,21 @@ export function AppProvider({ children }) {
     setActiveSetId(null);
   }, [audio]);
 
+  const openWordPack = useCallback(
+    (packId) => {
+      audio.playClick();
+      setDetailWordId(null);
+      setActiveTab('packs');
+      setActivePackId(packId);
+    },
+    [audio]
+  );
+
+  const backToWordPacks = useCallback(() => {
+    audio.playClick();
+    setActivePackId(null);
+  }, [audio]);
+
   const openFocusPage = useCallback(() => {
     audio.playClick();
     setDetailWordId(null);
@@ -125,11 +172,44 @@ export function AppProvider({ children }) {
   const practiceFocusList = useCallback(() => {
     audio.playClick();
     setDetailWordId(null);
+    grammar.setPortalCategory('vocabulary');
     practice.setLobbyConfig((c) => ({ ...c, setIds: [FOCUS_SET_ID] }));
     practice.setSettingsOpen(false);
     practice.returnToLobby();
     setActiveTab('practice');
-  }, [audio, practice]);
+  }, [audio, grammar, practice]);
+
+  const openGrammarSection = useCallback(
+    (topicId = null) => {
+      audio.playClick();
+      setDetailWordId(null);
+      setFocusPageOpen(false);
+      grammar.setPortalCategory('grammar');
+      if (topicId) {
+        grammar.openTopic(topicId);
+      } else {
+        grammar.backToTopics();
+      }
+      setActiveTab('practice');
+    },
+    [audio, grammar]
+  );
+
+  const openReadingSection = useCallback(
+    (levelId = null) => {
+      audio.playClick();
+      setDetailWordId(null);
+      setFocusPageOpen(false);
+      grammar.setPortalCategory('reading');
+      if (levelId) {
+        reading.openLevel(levelId);
+      } else {
+        reading.backToLevels();
+      }
+      setActiveTab('practice');
+    },
+    [audio, grammar, reading]
+  );
 
   const openAddWordModal = useCallback(
     (defaultSetId = null) => {
@@ -305,12 +385,16 @@ export function AppProvider({ children }) {
       database,
       drive,
       practice,
+      grammar,
+      reading,
       activeTab,
       switchTab,
       focusPageOpen,
       openFocusPage,
       closeFocusPage,
       practiceFocusList,
+      openGrammarSection,
+      openReadingSection,
       detailWordId,
       openWordDetail,
       closeWordDetail,
@@ -318,6 +402,9 @@ export function AppProvider({ children }) {
       activeSetId,
       openSetWords,
       backToSetsGrid,
+      activePackId,
+      openWordPack,
+      backToWordPacks,
       wordModal,
       openAddWordModal,
       openEditWordModal,
@@ -358,10 +445,10 @@ export function AppProvider({ children }) {
       clearPrintJob,
     }),
     [
-      toasts, showToast, dismissToast, language, setLanguage, theme, t, audio, database, drive, practice, activeTab,
-      switchTab, focusPageOpen, openFocusPage, closeFocusPage, practiceFocusList,
+      toasts, showToast, dismissToast, language, setLanguage, theme, t, audio, database, drive, practice, grammar, reading, activeTab,
+      switchTab, focusPageOpen, openFocusPage, closeFocusPage, practiceFocusList, openGrammarSection, openReadingSection,
       detailWordId, openWordDetail, closeWordDetail, practiceSpecificWord, activeSetId, openSetWords,
-      backToSetsGrid, wordModal, openAddWordModal, openEditWordModal, closeWordModal, deleteModal,
+      backToSetsGrid, activePackId, openWordPack, backToWordPacks, wordModal, openAddWordModal, openEditWordModal, closeWordModal, deleteModal,
       openDeleteModal, closeDeleteModal, confirmDeleteWord, moveCopyModal, openMoveCopyModal, closeMoveCopyModal,
       confirmMoveCopy, pdfModalOpen, openPdfModal, closePdfModal,
       helpModalOpen, openHelpModal, closeHelpModal, csvExportModalOpen, openCsvExportModal,

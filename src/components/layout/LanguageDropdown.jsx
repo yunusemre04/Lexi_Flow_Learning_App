@@ -3,7 +3,7 @@ import { ChevronDown, Languages } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { LANGUAGES } from '../../lib/i18n';
 
-export default function LanguageDropdown() {
+export default function LanguageDropdown({ mobileTopClass = 'top-[4.25rem]' }) {
   const { language, setLanguage, audio, t } = useApp();
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -33,7 +33,7 @@ export default function LanguageDropdown() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-3 top-[4.25rem] sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-52 rounded-2xl bg-white shadow-2xl border border-slate-200 p-2 z-50 transition-all origin-top-right">
+        <div className={`fixed inset-x-3 ${mobileTopClass} sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-52 rounded-2xl bg-white shadow-2xl border border-slate-200 p-2 z-50 transition-all origin-top-right`}>
           <div className="flex items-center space-x-2 px-2 pb-2 border-b border-slate-100 mb-1">
             <Languages className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{t('lang.title')}</span>

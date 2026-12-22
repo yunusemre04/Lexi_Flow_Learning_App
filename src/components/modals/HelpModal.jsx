@@ -1,29 +1,68 @@
+import { useEffect } from 'react';
 import {
+  BookOpen,
   CheckCircle,
+  Cloud,
   FileDown,
+  FileText,
+  FileUp,
+  GraduationCap,
   HardDriveDownload,
   HelpCircle,
   Layers,
   LineChart,
+  PackagePlus,
   PenTool,
   Play,
   Puzzle,
   Quote,
   Sheet,
+  Sparkles,
   UploadCloud,
-  FileUp,
   X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function HelpModal() {
   const { helpModalOpen, closeHelpModal, t } = useApp();
+
+  useEffect(() => {
+    if (!helpModalOpen) return;
+    function onKeyDown(e) {
+      if (e.key === 'Escape') closeHelpModal();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [helpModalOpen, closeHelpModal]);
+
   if (!helpModalOpen) return null;
 
   const tabs = [
     { Icon: Play, title: t('help.tabPortalTitle'), desc: t('help.tabPortalDesc') },
     { Icon: Layers, title: t('help.tabLibraryTitle'), desc: t('help.tabLibraryDesc') },
+    { Icon: PackagePlus, title: t('help.tabPacksTitle'), desc: t('help.tabPacksDesc') },
     { Icon: LineChart, title: t('help.tabAnalyticsTitle'), desc: t('help.tabAnalyticsDesc') },
+  ];
+
+  const portalSections = [
+    {
+      Icon: BookOpen,
+      badgeClass: 'bg-indigo-100 text-indigo-600',
+      title: t('nav.vocabulary'),
+      desc: t('help.portalVocabDesc'),
+    },
+    {
+      Icon: GraduationCap,
+      badgeClass: 'bg-amber-100 text-amber-600',
+      title: t('nav.grammar'),
+      desc: t('help.portalGrammarDesc'),
+    },
+    {
+      Icon: FileText,
+      badgeClass: 'bg-teal-100 text-teal-800',
+      title: t('nav.reading'),
+      desc: t('help.portalReadingDesc'),
+    },
   ];
 
   const modes = [
@@ -34,11 +73,13 @@ export default function HelpModal() {
   ];
 
   const exportItems = [
-    { Icon: FileDown, color: 'indigo', title: t('help.exportPdfTitle'), desc: t('help.exportPdfDesc') },
-    { Icon: Sheet, color: 'sky', title: t('help.exportCsvExportTitle'), desc: t('help.exportCsvExportDesc') },
-    { Icon: FileUp, color: 'amber', title: t('help.exportCsvImportTitle'), desc: t('help.exportCsvImportDesc') },
-    { Icon: HardDriveDownload, color: 'emerald', title: t('help.exportBackupTitle'), desc: t('help.exportBackupDesc') },
-    { Icon: UploadCloud, color: 'violet', title: t('help.exportRestoreTitle'), desc: t('help.exportRestoreDesc') },
+    { Icon: FileDown, badgeClass: 'bg-indigo-100 text-indigo-600', title: t('help.exportPdfTitle'), desc: t('help.exportPdfDesc') },
+    { Icon: Sheet, badgeClass: 'bg-sky-100 text-sky-600', title: t('help.exportCsvExportTitle'), desc: t('help.exportCsvExportDesc') },
+    { Icon: FileUp, badgeClass: 'bg-amber-100 text-amber-600', title: t('help.exportCsvImportTitle'), desc: t('help.exportCsvImportDesc') },
+    { Icon: Sparkles, badgeClass: 'bg-fuchsia-100 text-fuchsia-600', title: t('help.exportPromptTitle'), desc: t('help.exportPromptDesc') },
+    { Icon: Cloud, badgeClass: 'bg-teal-100 text-teal-800', title: t('help.exportDriveTitle'), desc: t('help.exportDriveDesc') },
+    { Icon: HardDriveDownload, badgeClass: 'bg-emerald-100 text-emerald-600', title: t('help.exportBackupTitle'), desc: t('help.exportBackupDesc') },
+    { Icon: UploadCloud, badgeClass: 'bg-violet-100 text-violet-600', title: t('help.exportRestoreTitle'), desc: t('help.exportRestoreDesc') },
   ];
 
   return (
@@ -53,7 +94,12 @@ export default function HelpModal() {
               <h3 className="text-xl font-extrabold text-slate-800">{t('help.title')}</h3>
             </div>
           </div>
-          <button onClick={closeHelpModal} className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100">
+          <button
+            type="button"
+            onClick={closeHelpModal}
+            aria-label={t('help.closeButton')}
+            className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -62,7 +108,7 @@ export default function HelpModal() {
 
         <div className="space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600">{t('help.tabsHeading')}</h4>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {tabs.map(({ Icon, title, desc }) => (
               <div key={title} className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
                 <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-2">
@@ -70,6 +116,23 @@ export default function HelpModal() {
                 </div>
                 <h5 className="font-bold text-sm text-slate-800">{title}</h5>
                 <p className="text-xs text-slate-500 mt-1 leading-snug">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600">{t('help.portalSectionsHeading')}</h4>
+          <div className="space-y-2.5">
+            {portalSections.map(({ Icon, badgeClass, title, desc }) => (
+              <div key={title} className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-start space-x-3">
+                <div className={`w-9 h-9 rounded-xl ${badgeClass} flex items-center justify-center flex-shrink-0`}>
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div>
+                  <h5 className="font-bold text-sm text-slate-800">{title}</h5>
+                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -103,10 +166,10 @@ export default function HelpModal() {
         <div className="space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600">{t('help.exportHeading')}</h4>
           <div className="space-y-2.5">
-            {exportItems.map(({ Icon, color, title, desc }) => (
+            {exportItems.map(({ Icon, badgeClass, title, desc }) => (
               <div key={title} className="p-3.5 rounded-2xl border border-slate-200 flex items-start space-x-3">
-                <div className={`w-9 h-9 rounded-xl bg-${color}-100 text-${color}-600 flex items-center justify-center flex-shrink-0`}>
-                  <Icon className="w-4.5 h-4.5" />
+                <div className={`w-9 h-9 rounded-xl ${badgeClass} flex items-center justify-center flex-shrink-0`}>
+                  <Icon className="w-4 h-4" />
                 </div>
                 <div>
                   <h5 className="font-bold text-sm text-slate-800">{title}</h5>
@@ -118,7 +181,11 @@ export default function HelpModal() {
         </div>
 
         <div className="flex justify-end pt-2 border-t border-slate-100">
-          <button onClick={closeHelpModal} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition">
+          <button
+            type="button"
+            onClick={closeHelpModal}
+            className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition"
+          >
             {t('help.closeButton')}
           </button>
         </div>

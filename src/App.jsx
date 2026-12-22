@@ -2,6 +2,7 @@ import { useApp } from './context/AppContext';
 import Header from './components/layout/Header';
 import PracticeTab from './components/practice/PracticeTab';
 import WordsTab from './components/words/WordsTab';
+import WordPacksTab from './components/packs/WordPacksTab';
 import WordDetail from './components/words/WordDetail';
 import StatsTab from './components/stats/StatsTab';
 import LoadingScreen from './components/common/LoadingScreen';
@@ -36,6 +37,7 @@ export default function App() {
           <>
             {activeTab === 'practice' && <PracticeTab />}
             {activeTab === 'words' && <WordsTab />}
+            {activeTab === 'packs' && <WordPacksTab />}
             {activeTab === 'stats' && <StatsTab />}
           </>
         )}
