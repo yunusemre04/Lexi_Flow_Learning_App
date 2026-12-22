@@ -15,6 +15,7 @@ import {
   READING_DIFFICULTIES,
   computeExamStats,
   computeLevelStats,
+  getLocalizedReadingLevel,
 } from '../../data/reading';
 import LevelBadge from '../common/LevelBadge';
 
@@ -25,11 +26,11 @@ const DIFF_BADGE_FALLBACK = {
 };
 
 export default function ReadingLevelMenu() {
-  const { reading, database, audio, t } = useApp();
+  const { reading, database, language, audio, t } = useApp();
   const [diffFilter, setDiffFilter] = useState('all');
   const [confirmingReset, setConfirmingReset] = useState(false);
 
-  const level = reading.selectedLevel;
+  const level = getLocalizedReadingLevel(reading.selectedLevel, language);
 
   const stats = useMemo(
     () => (level ? computeLevelStats(level, database.readingProgress) : null),

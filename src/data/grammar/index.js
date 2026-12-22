@@ -1,6 +1,34 @@
 import { CORE_TENSES_TOPICS } from './topicsCoreTenses';
 import { STRUCTURE_TOPICS } from './topicsStructure';
 import { ADVANCED_TOPICS } from './topicsAdvanced';
+import { GRAMMAR_LESSONS_TR } from './lessons/tr';
+import { GRAMMAR_LESSONS_ES } from './lessons/es';
+import { GRAMMAR_LESSONS_DE } from './lessons/de';
+import { GRAMMAR_LESSONS_FR } from './lessons/fr';
+
+const GRAMMAR_LESSON_LOCALES = {
+  tr: GRAMMAR_LESSONS_TR,
+  es: GRAMMAR_LESSONS_ES,
+  de: GRAMMAR_LESSONS_DE,
+  fr: GRAMMAR_LESSONS_FR,
+};
+
+export function getLocalizedGrammarTopic(topic, lang = 'en') {
+  if (!topic || !lang || lang === 'en') return topic;
+  const localized = GRAMMAR_LESSON_LOCALES[lang]?.[topic.id];
+  if (!localized) return topic;
+  return {
+    ...topic,
+    title: localized.title || topic.title,
+    shortDesc: localized.shortDesc || topic.shortDesc,
+    lesson: localized.lesson
+      ? {
+          ...topic.lesson,
+          ...localized.lesson,
+        }
+      : topic.lesson,
+  };
+}
 
 export const GRAMMAR_TOPICS = [...CORE_TENSES_TOPICS, ...STRUCTURE_TOPICS, ...ADVANCED_TOPICS].sort(
   (a, b) => a.order - b.order

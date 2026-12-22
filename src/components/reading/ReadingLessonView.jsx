@@ -19,6 +19,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import {
   computeLevelStats,
+  getLocalizedReadingLevel,
   getReadingQuestionTypeMeta,
 } from '../../data/reading';
 import LevelBadge from '../common/LevelBadge';
@@ -26,7 +27,7 @@ import LevelBadge from '../common/LevelBadge';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 export default function ReadingLessonView() {
-  const { reading, database, audio, t } = useApp();
+  const { reading, database, language, audio, t } = useApp();
   const [showTranslations, setShowTranslations] = useState(true);
   const [workedState, setWorkedState] = useState({
     levelId: null,
@@ -34,7 +35,7 @@ export default function ReadingLessonView() {
     showWalkthrough: false,
   });
 
-  const level = reading.selectedLevel;
+  const level = getLocalizedReadingLevel(reading.selectedLevel, language);
   if (!level) return null;
 
   const stats = computeLevelStats(level, database.readingProgress);

@@ -4,6 +4,40 @@ import { LEVEL_B1 } from './levelB1';
 import { LEVEL_B2 } from './levelB2';
 import { LEVEL_C1 } from './levelC1';
 import { LEVEL_C2 } from './levelC2';
+import { READING_LESSONS_TR } from './lessons/tr';
+import { READING_LESSONS_ES } from './lessons/es';
+import { READING_LESSONS_DE } from './lessons/de';
+import { READING_LESSONS_FR } from './lessons/fr';
+
+const READING_LESSON_LOCALES = {
+  tr: READING_LESSONS_TR,
+  es: READING_LESSONS_ES,
+  de: READING_LESSONS_DE,
+  fr: READING_LESSONS_FR,
+};
+
+export function getLocalizedReadingLevel(level, lang = 'en') {
+  if (!level || !lang || lang === 'en') return level;
+  const localized = READING_LESSON_LOCALES[lang]?.[level.id];
+  if (!localized) return level;
+  return {
+    ...level,
+    title: localized.title || level.title,
+    shortDesc: localized.shortDesc || level.shortDesc,
+    lesson: localized.lesson
+      ? {
+          ...level.lesson,
+          ...localized.lesson,
+          workedExample: localized.lesson.workedExample
+            ? {
+                ...level.lesson?.workedExample,
+                ...localized.lesson.workedExample,
+              }
+            : level.lesson?.workedExample,
+        }
+      : level.lesson,
+  };
+}
 
 export const READING_LEVELS = [LEVEL_A1, LEVEL_A2, LEVEL_B1, LEVEL_B2, LEVEL_C1, LEVEL_C2].sort(
   (a, b) => a.order - b.order

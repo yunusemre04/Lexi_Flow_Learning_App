@@ -13,15 +13,21 @@ import {
   READING_LEVELS,
   computeLevelStats,
   computeOverallReadingStats,
+  getLocalizedReadingLevel,
 } from '../../data/reading';
 import LevelBadge from '../common/LevelBadge';
 
 export default function ReadingLevelsGrid() {
-  const { reading, database, t } = useApp();
+  const { reading, database, language, t } = useApp();
 
   const overall = useMemo(
     () => computeOverallReadingStats(database.readingProgress),
     [database.readingProgress]
+  );
+
+  const localizedLevels = useMemo(
+    () => READING_LEVELS.map((level) => getLocalizedReadingLevel(level, language)),
+    [language]
   );
 
   return (
@@ -93,7 +99,7 @@ export default function ReadingLevelsGrid() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {READING_LEVELS.map((level) => {
+        {localizedLevels.map((level) => {
           const stats = computeLevelStats(level, database.readingProgress);
           const pct =
             stats.totalExams > 0

@@ -19,6 +19,7 @@ import {
   GRAMMAR_TOPICS,
   computeOverallGrammarStats,
   computeTopicStats,
+  getLocalizedGrammarTopic,
 } from '../../data/grammar/index.js';
 import LevelBadge from '../common/LevelBadge';
 
@@ -30,16 +31,19 @@ const TYPE_ICONS = {
 };
 
 export default function GrammarStatsSection() {
-  const { database, openGrammarSection, t } = useApp();
+  const { database, language, openGrammarSection, t } = useApp();
   const grammarProgress = database?.grammarProgress || { questionProgress: {}, lessonProgress: {} };
   const questionProgress = grammarProgress.questionProgress || {};
   const overall = computeOverallGrammarStats(grammarProgress);
 
   const totalAttempts = overall.correctTotal + overall.wrongTotal;
-  const topicRows = GRAMMAR_TOPICS.map((topic) => ({
-    topic,
-    stats: computeTopicStats(topic, grammarProgress),
-  }));
+  const topicRows = GRAMMAR_TOPICS.map((rawTopic) => {
+    const topic = getLocalizedGrammarTopic(rawTopic, language);
+    return {
+      topic,
+      stats: computeTopicStats(topic, grammarProgress),
+    };
+  });
 
   const typeRows = GRAMMAR_QUESTION_TYPES.map((typeDef) => {
     let total = 0;
@@ -74,7 +78,8 @@ export default function GrammarStatsSection() {
   let newCount = 0;
   const weakQuestions = [];
 
-  for (const topic of GRAMMAR_TOPICS) {
+  for (const rawTopic of GRAMMAR_TOPICS) {
+    const topic = getLocalizedGrammarTopic(rawTopic, language);
     for (const typeDef of GRAMMAR_QUESTION_TYPES) {
       const list = topic.questions?.[typeDef.key] || [];
       for (const q of list) {

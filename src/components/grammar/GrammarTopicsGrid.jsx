@@ -26,6 +26,7 @@ import {
   GRAMMAR_TOPICS,
   computeOverallGrammarStats,
   computeTopicStats,
+  getLocalizedGrammarTopic,
 } from '../../data/grammar';
 import LevelBadge from '../common/LevelBadge';
 
@@ -69,7 +70,7 @@ function topicMatchesCefr(topic, filter) {
 }
 
 export default function GrammarTopicsGrid() {
-  const { grammar, database, audio, t } = useApp();
+  const { grammar, database, language, audio, t } = useApp();
   const [search, setSearch] = useState('');
   const [levelFilter, setLevelFilter] = useState('all');
 
@@ -78,9 +79,14 @@ export default function GrammarTopicsGrid() {
     [database.grammarProgress]
   );
 
+  const localizedTopics = useMemo(
+    () => GRAMMAR_TOPICS.map((topic) => getLocalizedGrammarTopic(topic, language)),
+    [language]
+  );
+
   const filteredTopics = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return GRAMMAR_TOPICS.filter((topic) => {
+    return localizedTopics.filter((topic) => {
       if (!topicMatchesCefr(topic, levelFilter)) return false;
       if (!q) return true;
       return (
@@ -90,7 +96,7 @@ export default function GrammarTopicsGrid() {
         String(topic.cefrBadge || '').toLowerCase().includes(q)
       );
     });
-  }, [search, levelFilter]);
+  }, [localizedTopics, search, levelFilter]);
 
   return (
     <div className="space-y-6">

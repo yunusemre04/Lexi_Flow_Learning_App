@@ -19,12 +19,13 @@ import {
   computeExamStats,
   computeLevelStats,
   computeOverallReadingStats,
+  getLocalizedReadingLevel,
   getReadingQuestionTypeMeta,
 } from '../../data/reading/index.js';
 import LevelBadge from '../common/LevelBadge';
 
 export default function ReadingStatsSection() {
-  const { database, openReadingSection, t } = useApp();
+  const { database, language, openReadingSection, t } = useApp();
   const readingProgress = database?.readingProgress || {
     lessonProgress: {},
     examProgress: {},
@@ -33,10 +34,13 @@ export default function ReadingStatsSection() {
   const questionProgress = readingProgress.questionProgress || {};
   const overall = computeOverallReadingStats(readingProgress);
 
-  const levelRows = READING_LEVELS.map((level) => ({
-    level,
-    stats: computeLevelStats(level, readingProgress),
-  }));
+  const levelRows = READING_LEVELS.map((rawLevel) => {
+    const level = getLocalizedReadingLevel(rawLevel, language);
+    return {
+      level,
+      stats: computeLevelStats(level, readingProgress),
+    };
+  });
 
   let correctTotal = 0;
   let wrongTotal = 0;

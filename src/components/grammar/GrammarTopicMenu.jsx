@@ -16,6 +16,7 @@ import { useApp } from '../../context/AppContext';
 import {
   GRAMMAR_QUESTION_TYPES,
   computeTopicStats,
+  getLocalizedGrammarTopic,
 } from '../../data/grammar';
 import LevelBadge from '../common/LevelBadge';
 import { getGrammarTopicIcon } from './GrammarTopicsGrid';
@@ -28,10 +29,10 @@ const QUESTION_TYPE_ICONS = {
 };
 
 export default function GrammarTopicMenu() {
-  const { grammar, database, audio, t } = useApp();
+  const { grammar, database, language, audio, t } = useApp();
   const [confirmingReset, setConfirmingReset] = useState(false);
 
-  const topic = grammar.selectedTopic;
+  const topic = getLocalizedGrammarTopic(grammar.selectedTopic, language);
   if (!topic) return null;
 
   const TopicIcon = getGrammarTopicIcon(topic.icon);
